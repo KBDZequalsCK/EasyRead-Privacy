@@ -20,12 +20,17 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Fetch the policy text and the build script
+        # The API is used instead of raw.githubusercontent.com, which serves a
+        # cached copy and would keep generating the page with an outdated
+        # script.
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p docs
-          curl -fsSL -o docs/privacy-policy.md \
-            https://raw.githubusercontent.com/KBDZequalsCK/EasyRead/main/docs/privacy-policy.md
-          curl -fsSL -o docs/build-privacy-page.mjs \
-            https://raw.githubusercontent.com/KBDZequalsCK/EasyRead/main/docs/build-privacy-page.mjs
+          gh api repos/KBDZequalsCK/EasyRead/contents/docs/privacy-policy.md \
+            --jq .content | tr -d '\n' | base64 -d > docs/privacy-policy.md
+          gh api repos/KBDZequalsCK/EasyRead/contents/docs/build-privacy-page.mjs \
+            --jq .content | tr -d '\n' | base64 -d > docs/build-privacy-page.mjs
 
       - uses: actions/setup-node@v4
         with:
