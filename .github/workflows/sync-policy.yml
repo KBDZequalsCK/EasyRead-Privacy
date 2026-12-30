@@ -32,7 +32,7 @@ jobs:
           node-version: '22'
 
       - name: Generate the page
-        run: node docs/build-privacy-page.mjs
+        run: node docs/build-privacy-page.mjs index.html
 
       - name: Commit the regenerated page
         run: |
