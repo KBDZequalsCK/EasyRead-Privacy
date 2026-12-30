@@ -1,1 +1,18 @@
-IyBFYXN5UmVhZCDpmpDnp4HmlL/nrZYKCuWcqOe6v+afpeeci++8mjxodHRwczovL2tiZGR6ZXF1YWxzY2suZ2l0aHViLmlvL0Vhc3lSZWFkLVByaXZhY3kvPgoKLSDlupTnlKjvvJpFYXN5UmVhZO+8iGBjb20ua2Jkei5lYXN5cmVhZGDvvIkKLSDpl67popjlj43ppojkuI7pmpDnp4Hnm7jlhbPor7fmsYLvvJo8aHR0cHM6Ly9naXRodWIuY29tL0tCRFplcXVhbHNDSy9FYXN5UmVhZC9pc3N1ZXM+CgojIyDmlofmnKzmnaXmupAKCumakOengeaUv+etlueahOato+aWhyoq5Y+q57u05oqk5LiA5Lu9KirvvIzlnKgKW0Vhc3lSZWFkIOS7k+W6k+eahCBgZG9jcy9wcml2YWN5LXBvbGljeS5tZGBdKGh0dHBzOi8vZ2l0aHViLmNvbS9LQkRaZXF1YWxzQ0svRWFzeVJlYWQvYmxvYi9tYWluL2RvY3MvcHJpdmFjeS1wb2xpY3kubWQp44CCCgrmnKzku5PlupPlj6rotJ/otKPmiorov5nkuKogTWFya2Rvd24g55Sf5oiQ5oiQ572R6aG144CC5q+P5aSp55qECltTeW5jIHRoZSBwb2xpY3kgZnJvbSB0aGUgbW9ub3JlcG9dKC5naXRodWIvd29ya2Zsb3dzL3N5bmMtcG9saWN5LnltbCkK5bel5L2c5rWB5Lya5ouJ5Y+W5pyA5paw5paH5pys5bm26YeN5paw55Sf5oiQIGBpbmRleC5odG1sYO+8jOaJgOS7pei/memHjOeahOmhtemdouWSjOW6lOeUqOWGheWxleekuueahArmlL/nrZblp4vnu4jkuIDoh7TjgIIKCuaUueaUv+etluivt+aUuSBtb25vcmVwbyDph4zpgqPkuIDku73vvIzkuI3opoHnm7TmjqXnvJbovpHmnKzku5PlupPnmoQgYGluZGV4Lmh0bWxg44CCCg==
+# EasyRead 隐私政策
+
+在线查看：<https://kbddzequalsck.github.io/EasyRead-Privacy/>
+
+- 应用：EasyRead（`com.kbdz.easyread`）
+- 问题反馈与隐私相关请求：<https://github.com/KBDZequalsCK/EasyRead/issues>
+
+## 文本来源
+
+隐私政策的正文**只维护一份**，在
+[EasyRead 仓库的 `docs/privacy-policy.md`](https://github.com/KBDZequalsCK/EasyRead/blob/main/docs/privacy-policy.md)。
+
+本仓库只负责把这个 Markdown 生成成网页。每天的
+[Sync the policy from the monorepo](.github/workflows/sync-policy.yml)
+工作流会拉取最新文本并重新生成 `index.html`，所以这里的页面和应用内展示的
+政策始终一致。
+
+改政策请改 monorepo 里那一份，不要直接编辑本仓库的 `index.html`。
