@@ -1,0 +1,47 @@
+name: Sync the policy from the monorepo
+
+# The policy text lives in the EasyRead monorepo, so this page is generated
+# from that single source instead of being edited here.
+on:
+  schedule:
+    - name: Daily
+      cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    name: Rebuild the page
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the policy text and the build script
+        run: |
+          mkdir -p docs
+          curl -fsSL -o docs/privacy-policy.md \
+            https://raw.githubusercontent.com/KBDZequalsCK/EasyRead/main/docs/privacy-policy.md
+          curl -fsSL -o docs/build-privacy-page.mjs \
+            https://raw.githubusercontent.com/KBDZequalsCK/EasyRead/main/docs/build-privacy-page.mjs
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate the page
+        run: node docs/build-privacy-page.mjs
+
+      - name: Commit the regenerated page
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add index.html docs
+          if git diff --cached --quiet; then
+            echo 'the page is already up to date'
+          else
+            git commit -m 'Regenerate the privacy policy page from the monorepo'
+            git push
+          fi
