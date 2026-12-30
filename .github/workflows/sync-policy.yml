@@ -1,1 +1,47 @@
-bmFtZTogU3luYyB0aGUgcG9saWN5IGZyb20gdGhlIG1vbm9yZXBvCgojIFRoZSBwb2xpY3kgdGV4dCBsaXZlcyBpbiB0aGUgRWFzeVJlYWQgbW9ub3JlcG8sIHNvIHRoaXMgcGFnZSBpcyBnZW5lcmF0ZWQKIyBmcm9tIHRoYXQgc2luZ2xlIHNvdXJjZSBpbnN0ZWFkIG9mIGJlaW5nIGVkaXRlZCBoZXJlLgpvbjoKICBzY2hlZHVsZToKICAgIC0gbmFtZTogRGFpbHkKICAgICAgY3JvbjogJzE3IDMgKiAqIConCiAgd29ya2Zsb3dfZGlzcGF0Y2g6CgpwZXJtaXNzaW9uczoKICBjb250ZW50czogd3JpdGUKCmpvYnM6CiAgc3luYzoKICAgIG5hbWU6IFJlYnVpbGQgdGhlIHBhZ2UKICAgIHJ1bnMtb246IHVidW50dS1sYXRlc3QKICAgIHRpbWVvdXQtbWludXRlczogMTAKICAgIHN0ZXBzOgogICAgICAtIHVzZXM6IGFjdGlvbnMvY2hlY2tvdXRAdjQKCiAgICAgIC0gbmFtZTogRmV0Y2ggdGhlIHBvbGljeSB0ZXh0IGFuZCB0aGUgYnVpbGQgc2NyaXB0CiAgICAgICAgcnVuOiB8CiAgICAgICAgICBta2RpciAtcCBkb2NzCiAgICAgICAgICBjdXJsIC1mc1NMIC1vIGRvY3MvcHJpdmFjeS1wb2xpY3kubWQgXAogICAgICAgICAgICBodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vS0JEWmVxdWFsc0NLL0Vhc3lSZWFkL21haW4vZG9jcy9wcml2YWN5LXBvbGljeS5tZAogICAgICAgICAgY3VybCAtZnNTTCAtbyBkb2NzL2J1aWxkLXByaXZhY3ktcGFnZS5tanMgXAogICAgICAgICAgICBodHRwczovL3Jhdy5naXRodWJ1c2VyY29udGVudC5jb20vS0JEWmVxdWFsc0NLL0Vhc3lSZWFkL21haW4vZG9jcy9idWlsZC1wcml2YWN5LXBhZ2UubWpzCgogICAgICAtIHVzZXM6IGFjdGlvbnMvc2V0dXAtbm9kZUB2NAogICAgICAgIHdpdGg6CiAgICAgICAgICBub2RlLXZlcnNpb246ICcyMicKCiAgICAgIC0gbmFtZTogR2VuZXJhdGUgdGhlIHBhZ2UKICAgICAgICBydW46IG5vZGUgZG9jcy9idWlsZC1wcml2YWN5LXBhZ2UubWpzCgogICAgICAtIG5hbWU6IENvbW1pdCB0aGUgcmVnZW5lcmF0ZWQgcGFnZQogICAgICAgIHJ1bjogfAogICAgICAgICAgZ2l0IGNvbmZpZyB1c2VyLm5hbWUgJ2dpdGh1Yi1hY3Rpb25zW2JvdF0nCiAgICAgICAgICBnaXQgY29uZmlnIHVzZXIuZW1haWwgJ2dpdGh1Yi1hY3Rpb25zW2JvdF1AdXNlcnMubm9yZXBseS5naXRodWIuY29tJwogICAgICAgICAgZ2l0IGFkZCBpbmRleC5odG1sIGRvY3MKICAgICAgICAgIGlmIGdpdCBkaWZmIC0tY2FjaGVkIC0tcXVpZXQ7IHRoZW4KICAgICAgICAgICAgZWNobyAndGhlIHBhZ2UgaXMgYWxyZWFkeSB1cCB0byBkYXRlJwogICAgICAgICAgZWxzZQogICAgICAgICAgICBnaXQgY29tbWl0IC1tICdSZWdlbmVyYXRlIHRoZSBwcml2YWN5IHBvbGljeSBwYWdlIGZyb20gdGhlIG1vbm9yZXBvJwogICAgICAgICAgICBnaXQgcHVzaAogICAgICAgICAgZmkK
+name: Sync the policy from the monorepo
+
+# The policy text lives in the EasyRead monorepo, so this page is generated
+# from that single source instead of being edited here.
+on:
+  schedule:
+    - name: Daily
+      cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    name: Rebuild the page
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the policy text and the build script
+        run: |
+          mkdir -p docs
+          curl -fsSL -o docs/privacy-policy.md \
+            https://raw.githubusercontent.com/KBDZequalsCK/EasyRead/main/docs/privacy-policy.md
+          curl -fsSL -o docs/build-privacy-page.mjs \
+            https://raw.githubusercontent.com/KBDZequalsCK/EasyRead/main/docs/build-privacy-page.mjs
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Generate the page
+        run: node docs/build-privacy-page.mjs
+
+      - name: Commit the regenerated page
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add index.html docs
+          if git diff --cached --quiet; then
+            echo 'the page is already up to date'
+          else
+            git commit -m 'Regenerate the privacy policy page from the monorepo'
+            git push
+          fi
